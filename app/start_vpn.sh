@@ -25,7 +25,7 @@ if [[ -n $(which transmission-daemon) ]]; then
   TINYLOG=${LOGDIR}/tinyproxy.log
 else
   LOGDIR=/var/log
-  TINYLOG=${LOGDIR}/tinyproxy/tinproxy.log
+  TINYLOG=${LOGDIR}/tinyproxy/tinyproxy.log
 fi
 
 #Functions
