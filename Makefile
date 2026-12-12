@@ -38,7 +38,7 @@ build3: ##build dev image
 	docker buildx build --build-arg aptcacher=${APTCACHER} --build-arg BASE_IMAGE=${BASE_IMAGE} --build-arg NORDVPN_INSTALL=1 --build-arg VERSION=${NVPNVER} --build-arg NORDVPNCLIENT_INSTALLED=1 --build-arg TBT_VERSION="${TBT_V3}" --build-arg TWCV="${TWCV}" --build-arg TICV="${TICV}" -f ./Dockerfile -t edgd1er/nordlynx-transmission:v3 .
 
 build4: ##build dev image
-	@echo "Build transmission v4 beta image"
+	@echo "Build transmission v4 image"
 	docker buildx build --build-arg aptcacher=${APTCACHER} --build-arg BASE_IMAGE=${BASE_IMAGE} --build-arg NORDVPN_INSTALL=1 --build-arg VERSION=${NVPNVER} --build-arg NORDVPNCLIENT_INSTALLED=1 --build-arg TBT_VERSION="${TBT_V4}" --build-arg TWCV="${TWCV}" --build-arg TICV="${TICV}" -f ./Dockerfile -t edgd1er/nordlynx-transmission:v4 .
 
 buildnoclient: ## build image without nordvpn client

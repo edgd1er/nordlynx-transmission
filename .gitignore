@@ -7,3 +7,7 @@ your_config_path/
 your_storage_path/
 
 nohup.out
+
+out/bookworm/
+out/*/transmission_4.1.3-*.deb
+out/*/transmission_4.1.4-*.deb

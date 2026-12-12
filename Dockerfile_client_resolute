@@ -12,9 +12,9 @@ RUN  if [[ -n ${aptcacher} ]]; then echo "Acquire::http::Proxy \"http://${aptcac
     && rm -rf /tmp/* /var/tmp/* /var/lib/apt/lists/*
 
 FROM base AS devbase
-ARG TBT_VERSION=4.1.4
+ARG TBT_VERSION=4.1.5
 ARG LIBEVENT_VERSION=2.1.12-stable
-ARG NODEVERSION=24
+ARG NODEVERSION=26
 ARG NVMVERSION=0.40.4
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 #hadolint ignore=DL3018,DL3008
