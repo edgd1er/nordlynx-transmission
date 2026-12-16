@@ -3,6 +3,8 @@
 # Use bash for inline if-statements in arch_patch target
 SHELL:=bash
 NVPNVER:= $(shell grep -oE 'changelog.: .+' README.md | cut -f2 -d' ')
+MYPUSH ?= false
+REF ?= dev
 
 # Enable BuildKit for Docker build
 export DOCKER_BUILDKIT:=1
@@ -65,3 +67,14 @@ check:	## check versions
 run:
 	@echo "run container"
 	docker-compose up
+
+gh-run: ## launch buildPush_debian and buildPush_ubuntu workflows on dev
+	gh workflow run build3_4.yml --ref $(REF) -f mypush=$(MYPUSH)
+	gh workflow run clean_workflows.yml --ref $(REF) -f mypush=$(MYPUSH)
+
+gh-watch: ## watch workflows currently running on dev
+	@gh run list --branch dev --limit 10 ; \
+	for id in $$(gh run list --branch dev --status in_progress --status queued --limit 10 --json databaseId --jq '.[].databaseId'); do \
+		echo "watching run $$id ..." ; \
+		gh run watch $$id ; \
+	done
